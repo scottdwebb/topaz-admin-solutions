@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--
+      Topaz Administrative Solutions
+      Accessible, mobile-first, responsive landing page
+      - Uses semantic HTML5 landmarks
+      - WCAG 2.1–aware structure (headings, aria, focus states, reduced motion)
+      - Color & typography driven by CSS custom properties for easy theming
+    -->
+
+    <meta charset="UTF-8" />
+    <!-- Mobile-first viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Small Business Plans | Topaz Administrative Solutions</title>
+    <meta
+      name="description"
+      content="Comprehensive small business planning services that provide a strategic roadmap for success, from market research to financial projections and ongoing guidance." />
+    <meta
+      name="keywords"
+      content="business planning, IT consulting, virtual assistant, administrative services, small business solutions" />
+    <meta name="author" content="Scott D. Webb" />
+
+    <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="assets/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Topaz Admin Solutions" />
+    <link rel="manifest" href="assets/favicon/site.webmanifest" />
+
+    <!-- Font Awesome Kit -->
+    <script src="https://kit.fontawesome.com/7a6c4a0c2b.js" crossorigin="anonymous"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/process-puzzle.css" />
+  </head>
+  <body id="service-business-plans" class="service">
+    <!-- Skip link improves keyboard navigation -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ==============================================
+     HEADER (SITE-WIDE NAVIGATION, ALL PAGES)
+    ============================================== -->
+    <header class="header" role="banner" id="header">
+      <div class="container header__container">
+        <!-- Brand -->
+        <a href="index.html#home" class="brand" aria-label="Topaz Administrative Solutions - Home">
+          <img
+            src="assets/images/tas-logomark--120.webp"
+            alt="Topaz Logo"
+            class="brand__logomark" />
+          <div class="brand__text">
+            <img
+              src="assets/images/tas-wordmark--512.png"
+              alt="Topaz Administrative Solutions"
+              class="brand__wordmark" />
+            <span class="brand__tagline">Thinking. Solutions.</span>
+          </div>
+        </a>
+
+        <!-- Desktop menubar navigation -->
+        <nav class="nav" aria-label="Main navigation">
+          <ul class="nav__list" role="menubar">
+            <!-- Home -->
+            <li role="none">
+              <a href="index.html#home" class="nav__link" role="menuitem" data-nav-link>Home</a>
+            </li>
+
+            <!-- Services with submenu -->
+            <li class="nav__item nav__item--has-dropdown" role="none">
+              <button
+                class="nav__link nav__link--toggle nav__link--services-root"
+                type="button"
+                role="menuitem"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="services-menu">
+                Services
+                <i class="fas fa-chevron-down nav__chevron" aria-hidden="true"></i>
+              </button>
+              <ul
+                id="services-menu"
+                class="nav__dropdown"
+                role="menu"
+                aria-label="Services submenu">
+                <li role="none">
+                  <a
+                    href="index.html#services"
+                    class="nav__dropdown-link"
+                    role="menuitem"
+                    data-nav-link>
+                    All Services Overview
+                  </a>
+                </li>
+                <li role="none">
+                  <a
+                    href="small-bus-plan.html"
+                    class="nav__dropdown-link"
+                    role="menuitem"
+                    data-service="business-plans">
+                    Small Business Plans
+                  </a>
+                </li>
+                <li role="none">
+                  <a
+                    href="it-consult.html"
+                    class="nav__dropdown-link"
+                    role="menuitem"
+                    data-service="it-consulting">
+                    IT Consulting
+                  </a>
+                </li>
+                <li role="none">
+                  <a
+                    href="virtual-assist.html"
+                    class="nav__dropdown-link"
+                    role="menuitem"
+                    data-service="virtual-assistant">
+                    Virtual Assistant
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- About -->
+            <li role="none">
+              <a href="index.html#about" class="nav__link" role="menuitem" data-nav-link>About</a>
+            </li>
+
+            <!-- Contact -->
+            <li role="none">
+              <a href="index.html#contact" class="nav__link" role="menuitem" data-nav-link>
+                Contact
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Theme toggle + mobile menu trigger -->
+        <div style="display: flex; align-items: center; gap: var(--space-4)">
+          <button
+            id="themeToggleMobile"
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle dark mode">
+            <i id="themeIconMobile" class="fas fa-moon theme-toggle__icon" aria-hidden="true"></i>
+          </button>
+
+          <button
+            id="mobileMenuToggle"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle mobile menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu">
+            <span class="mobile-menu-btn__line"></span>
+            <span class="mobile-menu-btn__line"></span>
+            <span class="mobile-menu-btn__line"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Off-canvas mobile menu (focus-trapped dialog) -->
+    <aside
+      class="off-canvas-menu"
+      id="mobile-menu"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile navigation"
+      hidden>
+      <div class="off-canvas-menu__header">
+        <img
+          src="assets/images/tas-logomark--120.webp"
+          alt="Topaz Logo"
+          style="width: 48px; height: 48px" />
+        <button class="off-canvas-menu__close" type="button" aria-label="Close mobile menu">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="off-canvas-menu__nav" aria-label="Mobile main navigation">
+        <ul class="off-canvas-menu__list">
+          <li>
+            <a href="index.html#home" class="off-canvas-menu__link" data-nav-link>
+              <i class="fas fa-home" aria-hidden="true"></i>
+              <span>Home</span>
+            </a>
+          </li>
+
+          <!-- Services collapsible group -->
+          <li class="off-canvas-menu__item off-canvas-menu__item--has-children">
+            <button
+              class="off-canvas-menu__link off-canvas-menu__link--toggle off-canvas-menu__link--services-root"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="mobile-services-menu">
+              <span>
+                <i class="fas fa-briefcase" aria-hidden="true"></i>
+                <span>Services</span>
+              </span>
+              <i class="fas fa-chevron-down off-canvas-menu__chevron" aria-hidden="true"></i>
+            </button>
+            <ul
+              id="mobile-services-menu"
+              class="off-canvas-menu__sublist"
+              role="menu"
+              aria-label="Services submenu">
+              <li role="none">
+                <a
+                  href="index.html#services"
+                  class="off-canvas-menu__sublink"
+                  role="menuitem"
+                  data-nav-link>
+                  All Services Overview
+                </a>
+              </li>
+              <li role="none">
+                <a
+                  href="small-bus-plan.html"
+                  class="off-canvas-menu__sublink"
+                  role="menuitem"
+                  data-service="business-plans">
+                  Small Business Plans
+                </a>
+              </li>
+              <li role="none">
+                <a
+                  href="it-consult.html"
+                  class="off-canvas-menu__sublink"
+                  role="menuitem"
+                  data-service="it-consulting">
+                  IT Consulting
+                </a>
+              </li>
+              <li role="none">
+                <a
+                  href="virtual-assist.html"
+                  class="off-canvas-menu__sublink"
+                  role="menuitem"
+                  data-service="virtual-assistant">
+                  Virtual Assistant
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li>
+            <a href="index.html#about" class="off-canvas-menu__link" data-nav-link>
+              <i class="fas fa-info-circle" aria-hidden="true"></i>
+              <span>About</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#contact" class="off-canvas-menu__link" data-nav-link>
+              <i class="fas fa-envelope" aria-hidden="true"></i>
+              <span>Contact</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" aria-hidden="true"></div>
+
+    <!-- HERO -->
+    <section class="service-hero" aria-labelledby="service-hero-title">
+      <img src="assets/images/service-hero__business.jpg" alt="" class="service-hero__image" />
+
+      <div class="service-hero__overlay">
+        <div class="service-hero__inner">
+          <!-- Breadcrumb: generated by JS, but include base structure -->
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol class="breadcrumb__list" id="breadcrumbList">
+              <!-- JS will inject <li> items here -->
+              <!-- Fallback for no JS (optional, simple static trail) -->
+              <li class="breadcrumb__item">
+                <a href="index.html#home" class="breadcrumb__link">Home</a>
+                <span class="breadcrumb__separator">/</span>
+              </li>
+              <li class="breadcrumb__item">
+                <a href="index.html#services" class="breadcrumb__link">Services</a>
+                <span class="breadcrumb__separator">/</span>
+              </li>
+              <li class="breadcrumb__item">
+                <span class="breadcrumb__current">Current service</span>
+              </li>
+            </ol>
+          </nav>
+
+          <h1 class="service-hero__title" id="service-hero-title">
+            <!-- JS will replace this text to match the service title if needed -->
+            Current service
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main id="service-business-plans" class="page">
+      <!-- Service Detail Section -->
+      <section class="service-detail section" data-animate="fade-up">
+        <div class="container">
+          <!-- Header -->
+          <header class="service-detail__header">
+            <p class="service-detail__subtitle">What We Offer</p>
+            <h2 class="service-detail__title" data-text="Service Overview">Service Overview</h2>
+            <p class="service-detail__description">
+              Build a clear, lender‑ready plan that turns your business idea into a confident,
+              actionable roadmap.
+            </p>
+          </header>
+
+          <!-- Key Features -->
+          <div class="service-detail__content" data-animate="fade-up">
+            <h3 class="service-detail__section-title">
+              <i class="fas fa-star" aria-hidden="true"></i>
+              Key Features
+            </h3>
+            <div class="service-detail__features">
+              <div class="service-feature">
+                <i class="fas fa-chart-line service-feature__icon" aria-hidden="true"></i>
+                <div class="service-feature__content">
+                  <h4 class="service-feature__title">Market Analysis</h4>
+                  <p class="service-feature__text">
+                    In-depth research of your target market, competition, and industry trends to
+                    position your business for success.
+                  </p>
+                </div>
+              </div>
+
+              <div class="service-feature">
+                <i class="fas fa-dollar-sign service-feature__icon" aria-hidden="true"></i>
+                <div class="service-feature__content">
+                  <h4 class="service-feature__title">Financial Projections</h4>
+                  <p class="service-feature__text">
+                    Detailed financial forecasts including revenue models, expense budgets, and
+                    break-even analysis.
+                  </p>
+                </div>
+              </div>
+
+              <div class="service-feature">
+                <i class="fas fa-bullseye service-feature__icon" aria-hidden="true"></i>
+                <div class="service-feature__content">
+                  <h4 class="service-feature__title">Strategic Roadmap</h4>
+                  <p class="service-feature__text">
+                    Clear action plans with milestones, timelines, and measurable objectives to
+                    guide your growth.
+                  </p>
+                </div>
+              </div>
+
+              <div class="service-feature">
+                <i class="fas fa-handshake service-feature__icon" aria-hidden="true"></i>
+                <div class="service-feature__content">
+                  <h4 class="service-feature__title">Ongoing Support</h4>
+                  <p class="service-feature__text">
+                    Continuous guidance and plan adjustments as your business evolves and market
+                    conditions change.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process Section with Animated Puzzle -->
+      <section class="process-section" data-animate="fade-up">
+        <div class="container">
+          <header class="process-header">
+            <h2 class="process-header__title" data-text="Our Process">Our Process</h2>
+            <p class="process-header__description">
+              A clear, collaborative path from idea to lender‑ready business plan.
+            </p>
+          </header>
+
+          <!-- Animated Puzzle -->
+          <div class="puzzle-shell">
+            <div class="puzzle-container">
+              <div
+                class="puzzle-piece puzzle-piece-1"
+                data-piece="1"
+                style="transform: translateX(-200px)">
+                <div class="puzzle-piece-content">
+                  <div class="puzzle-piece-label">Step 1</div>
+                  <div class="puzzle-piece-title">Discover</div>
+                </div>
+              </div>
+
+              <div
+                class="puzzle-piece puzzle-piece-2"
+                data-piece="2"
+                style="transform: translateX(200px)">
+                <div class="puzzle-piece-content">
+                  <div class="puzzle-piece-label">Step 2</div>
+                  <div class="puzzle-piece-title">Design</div>
+                </div>
+              </div>
+
+              <div
+                class="puzzle-piece puzzle-piece-3"
+                data-piece="3"
+                style="transform: translateX(-200px)">
+                <div class="puzzle-piece-content">
+                  <div class="puzzle-piece-label">Step 3</div>
+                  <div class="puzzle-piece-title">Implement</div>
+                </div>
+              </div>
+
+              <div
+                class="puzzle-piece puzzle-piece-4"
+                data-piece="4"
+                style="transform: translateX(200px)">
+                <div class="puzzle-piece-content">
+                  <div class="puzzle-piece-label">Step 4</div>
+                  <div class="puzzle-piece-title">Optimize</div>
+                </div>
+              </div>
+
+              <div
+                class="puzzle-piece puzzle-piece-5"
+                data-piece="5"
+                style="transform: translateX(-200px)"></div>
+
+              <div
+                class="puzzle-piece puzzle-piece-6"
+                data-piece="6"
+                style="transform: translateX(200px)"></div>
+            </div>
+          </div>
+
+          <!-- Process Steps (Stacked Below on Mobile, Grid on Desktop) -->
+          <div class="process-steps" data-animate="fade-up">
+            <div class="process-step">
+              <div class="process-step__number">1</div>
+              <div class="process-step__content">
+                <h3 class="process-step__title">Discover your vision</h3>
+                <p class="process-step__description">
+                  We listen to your story, goals, and constraints so the plan reflects what you
+                  actually want to build.
+                </p>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="process-step__number">2</div>
+              <div class="process-step__content">
+                <h3 class="process-step__title">Design the business model</h3>
+                <p class="process-step__description">
+                  We shape your offer, target market, and revenue streams into a clear, practical
+                  structure.
+                </p>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="process-step__number">3</div>
+              <div class="process-step__content">
+                <h3 class="process-step__title">Build the plan & numbers</h3>
+                <p class="process-step__description">
+                  We develop the narrative and financial projections that show how the business can
+                  work and grow.
+                </p>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="process-step__number">4</div>
+              <div class="process-step__content">
+                <h3 class="process-step__title">Refine and finalize</h3>
+                <p class="process-step__description">
+                  We polish the plan for lenders, partners, or internal use and help you feel
+                  confident presenting it.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div style="text-align: center; margin-top: var(--space-16)">
+            <a href="index.html#contact" class="btn btn--primary btn--lg">
+              <span>Get Started Today</span>
+              <i class="fas fa-arrow-right btn__icon" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==============================================
+      FOOTER
+    ============================================== -->
+    <footer class="footer" role="contentinfo">
+      <div class="container footer__content">
+        <div class="footer__logo">
+          <img
+            src="assets/images/tas-logomark--120.webp"
+            alt="Topaz Administrative Solutions logo"
+            class="footer__logomark" />
+          <p class="footer__tagline">Thinking. Solutions.</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <ul class="footer__nav-list">
+            <li>
+              <a href="#home" class="footer__nav-link">Home</a>
+            </li>
+            <li>
+              <a href="#services" class="footer__nav-link">Services</a>
+            </li>
+            <li>
+              <a href="#about" class="footer__nav-link">About</a>
+            </li>
+            <li>
+              <a href="#contact" class="footer__nav-link">Contact</a>
+            </li>
+          </ul>
+        </nav>
+
+        <p class="footer__copyright">
+          &copy;
+          <span id="year">2026</span>
+          Topaz Administrative Solutions. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script type="module" src="js/main.js" defer></script>
+    <script type="module" src="js/puzzle.js"></script>
+  </body>
+</html>

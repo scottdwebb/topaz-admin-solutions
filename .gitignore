@@ -1,0 +1,23 @@
+## .gitignore
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / tooling (if you add it later)
+node_modules/
+dist/
+coverage/
+
+# Environment / credentials
+.env
+.env.*
